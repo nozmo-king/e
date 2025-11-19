@@ -1,0 +1,18 @@
+# Build artifacts
+*.o
+e_blockchain
+
+# Data files
+data/*.dat
+data/*.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
