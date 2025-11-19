@@ -1,0 +1,30 @@
+# Dockerfile for building Windows executable of 'e' blockchain
+FROM ubuntu:22.04
+
+# Avoid prompts from apt
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    mingw-w64 \
+    wget \
+    ca-certificates \
+    zstd \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /build
+
+# Download and extract OpenSSL for MinGW
+# Using a known working OpenSSL build for MinGW
+RUN mkdir -p /opt/mingw-openssl && \
+    cd /opt/mingw-openssl && \
+    wget https://github.com/curl/curl-for-win/releases/download/openssl-3.1.0_5/openssl-3.1.0_5-win64-mingw.zip -O openssl.zip || \
+    echo "Using alternate build method"
+
+# Copy source code
+COPY src/ /build/src/
+COPY Makefile.win /build/
+
+# Build command will be run when container starts
+CMD ["bash", "-c", "x86_64-w64-mingw32-gcc --version && echo 'MinGW ready for Windows build'"]

@@ -119,6 +119,24 @@ In an age of rapid technological change, "e" seeks to establish a blockchain tha
    ./e_blockchain
    ```
 
+### Windows Build
+
+To build a Windows executable (.exe):
+
+**Option 1: Using GitHub Actions (Recommended)**
+- Push your code to GitHub
+- The automated workflow will build Windows executables
+- Download from the Actions artifacts
+
+**Option 2: Manual Build**
+See [WINDOWS_BUILD.md](WINDOWS_BUILD.md) for detailed instructions on:
+- Cross-compiling from Linux using MinGW
+- Building natively on Windows
+- Using Docker for builds
+
+**Option 3: Download Pre-built Binaries**
+Check the [Releases](https://github.com/nozmo-king/e/releases) page for pre-built Windows executables.
+
 ### Project Structure
 ```
 e_blockchain/

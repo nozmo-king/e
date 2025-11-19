@@ -1,0 +1,37 @@
+# Makefile for Windows build using MinGW cross-compiler
+# This requires OpenSSL libraries for Windows
+
+# MinGW cross-compiler
+CC = x86_64-w64-mingw32-gcc
+CFLAGS = -Wall -Wextra -O2 -Isrc -DWIN32
+LDFLAGS = -lssl -lcrypto -lws2_32 -lgdi32 -static
+
+# Source files
+SRC_DIR = src
+SOURCES = $(SRC_DIR)/main.c $(SRC_DIR)/block.c $(SRC_DIR)/transaction.c $(SRC_DIR)/pow.c $(SRC_DIR)/utils.c
+OBJECTS = $(SOURCES:.c=.obj)
+
+# Target executable
+TARGET = e_blockchain.exe
+
+# Default target
+all: $(TARGET)
+
+# Build the executable
+$(TARGET): $(OBJECTS)
+	@echo "Linking $(TARGET) for Windows..."
+	$(CC) $(OBJECTS) -o $(TARGET) $(LDFLAGS)
+	@echo "Windows build complete! Executable: $(TARGET)"
+
+# Compile source files
+%.obj: %.c
+	@echo "Compiling $< for Windows..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Clean build artifacts
+clean:
+	@echo "Cleaning Windows build..."
+	rm -f $(OBJECTS) $(TARGET)
+	@echo "Clean complete!"
+
+.PHONY: all clean
